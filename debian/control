@@ -1,0 +1,25 @@
+Source: libcutiesensors
+Section: libs
+Maintainer: Mathew Dennis <mathewdennis693@gmail.com>
+Priority: optional
+Build-Depends: cmake,
+               qt6-base-dev,
+               qt6-declarative-dev,
+               qt6-sensors-dev,
+               pkg-config
+Standards-Version: 4.5.1
+
+Package: qml6-module-cutiesensors
+Section: libs
+Architecture: any
+Multi-Arch: same
+Pre-Depends: ${misc:Pre-Depends}
+Depends: ${misc:Depends},
+         ${shlibs:Depends},
+Recommends: iio-sensor-proxy,
+            qt6-sensors-plugins
+Description: Cutie.Sensors QML module.
+ Provides the CutieSensors QML singleton exposing accelerometer, gyroscope,
+ magnetometer/compass, ambient light, and proximity readings for cutie-sensors
+ and cutie-settings. Uses Qt6::Sensors (Halium/sensorfw) with automatic
+ iio-sensor-proxy D-Bus fallback and a built-in simulation mode.
